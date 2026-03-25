@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habits — LIFE</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .track-selector{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+    @media(max-width:700px){.track-selector{grid-template-columns:repeat(2,1fr)}}
+    .track-select-card{background:var(--bg-card);border:2px solid var(--border);border-radius:var(--radius);padding:18px 12px;text-align:center;cursor:pointer;transition:var(--transition)}
+    .track-select-card:hover,.track-select-card.active{border-color:var(--accent);background:var(--accent-glow)}
+    .track-select-card .tsc-icon{font-size:2rem;margin-bottom:8px}
+    .track-select-card .tsc-name{font-weight:700;font-size:0.9rem}
+    .track-select-card .tsc-streak{font-size:0.75rem;color:var(--text-muted);margin-top:4px}
+    .track-panel{display:none}.track-panel.active{display:block}
+    .method-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+    @media(max-width:600px){.method-cards{grid-template-columns:1fr}}
+    .method-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:var(--transition)}
+    .method-card:hover{border-color:var(--border-glow);transform:translateY(-2px)}
+    .method-card .method-icon{font-size:1.8rem;margin-bottom:10px}
+    .method-card h4{font-size:0.95rem;margin-bottom:4px}
+    .method-card p{font-size:0.8rem;color:var(--text-secondary)}
+    .quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .quiz-timer{font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--accent)}
+    .quiz-timer.warning{color:var(--gold);animation:pulse 0.8s infinite}
+    .quiz-timer.danger{color:var(--red);animation:pulse 0.4s infinite}
+    .quiz-progress-dots{display:flex;gap:8px}
+    .qp-dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+    .qp-dot.done{background:var(--accent)}.qp-dot.current{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+    .quiz-question{font-size:1.05rem;font-weight:600;margin-bottom:20px;line-height:1.5}
+    .quiz-result{text-align:center;padding:32px 0}
+    .lc-timeline{margin-top:20px}
+    .lc-timeline-item{display:flex;gap:14px;padding-bottom:20px;position:relative}
+    .lc-timeline-item::before{content:'';position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--border)}
+    .lc-timeline-item:last-child::before{display:none}
+    .lt-dot{width:30px;height:30px;border-radius:50%;background:var(--bg-surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;z-index:1}
+    .lt-dot.done{border-color:var(--accent);background:rgba(0,229,204,0.1)}
+    .lt-content{flex:1;padding-top:4px}
+    .lt-title{font-weight:600;font-size:0.88rem}
+    .lt-desc{font-size:0.78rem;color:var(--text-muted);margin-top:2px}
+    .custom-upload{border:2px dashed var(--border-glow);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:var(--transition)}
+    .custom-upload:hover{background:var(--accent-glow)}
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div id="toast-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><div class="logo-icon">⚡</div>LIFE</a>
+    <ul class="navbar-nav">
+      <li><a href="dashboard.html">🏠 Dashboard</a></li>
+      <li><a href="habits.html" class="active">✅ Habits</a></li>
+      <li><a href="community.html">👥 Community</a></li>
+      <li><a href="rewards.html">🎁 Rewards</a></li>
+    </ul>
+    <div class="navbar-user">
+      <div class="user-points">💰 3,420</div>
+      <span class="tier-badge tier-grind">⚡ Grind</span>
+      <div class="user-avatar" style="background:linear-gradient(135deg,#00e5cc,#9b59b6)">RS</div>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container-sm">
+      <div style="margin-bottom:28px">
+        <h2 style="margin-bottom:6px">Your Habit Tracks</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem">Click a track to log today's habit. AI verifies — no shortcuts.</p>
+      </div>
+
+      <div class="track-selector">
+        <div class="track-select-card active" id="tsc-gym" onclick="switchTrack('gym',this)">
+          <div class="tsc-icon">🏋️</div><div class="tsc-name">Sports</div><div class="tsc-streak">🔥 14d</div>
+        </div>
+        <div class="track-select-card" id="tsc-lc" onclick="switchTrack('lc',this)">
+          <div class="tsc-icon">💻</div><div class="tsc-name">LeetCode</div><div class="tsc-streak">🔥 22d</div>
+        </div>
+        <div class="track-select-card" id="tsc-study" onclick="switchTrack('study',this)">
+          <div class="tsc-icon">📚</div><div class="tsc-name">Self-Study</div><div class="tsc-streak">🔥 7d</div>
+        </div>
+        <div class="track-select-card" id="tsc-custom" onclick="switchTrack('custom',this)">
+          <div class="tsc-icon">🎯</div><div class="tsc-name">Custom</div><div class="tsc-streak">🔥 3d</div>
+        </div>
+      </div>
+
+      <!-- GYM -->
+      <div class="track-panel active" id="panel-gym">
+        <div class="card" style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+            <div class="track-icon track-sports" style="margin-bottom:0">🏋️</div>
+            <div><h3>Sports Track — Gym Verification</h3><p style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px">AI-gated via Gemini Vision. Borderline cases go to Jury.</p></div>
+          </div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px">
+            <div><div style="font-size:0.75rem;color:var(--text-muted)">Streak</div><div style="font-weight:800;font-size:1.3rem">🔥 14</div></div>
+            <div><div style="font-size:0.75rem;color:var(--text-muted)">Status</div><div style="font-weight:700;color:var(--gold)" id="gym-track-status">⏳ Pending</div></div>
+            <div><div style="font-size:0.75rem;color:var(--text-muted)">Points</div><div style="font-weight:700;color:var(--accent)">+150 pts</div></div>
+          </div>
+          <div class="method-cards">
+            <div class="method-card" onclick="openModal('modal-gym')">
+              <div class="method-icon">📸</div><h4>Photo Verification</h4>
+              <p>Capture gym environment + gesture. AI analyzes in real-time.</p>
+            </div>
+            <div class="method-card" onclick="geoVerify()">
+              <div class="method-icon">📍</div><h4>GPS Geofencing</h4>
+              <p>Register your gym. Auto-verify when within 50m.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('modal-gym')">🏋️ Verify Gym Session</button>
+        </div>
+      </div>
+
+      <!-- LEETCODE -->
+      <div class="track-panel" id="panel-lc">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <div class="track-icon track-study" style="margin-bottom:0">💻</div>
+            <div><h3>Study Track — LeetCode Auto-Verify</h3><p style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px">Fully automatic — we poll the LeetCode GraphQL API every 15 minutes.</p></div>
+          </div>
+          <div style="background:var(--bg-surface);border:1px solid var(--border-glow);border-radius:var(--radius);padding:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted)">Today's verified problem</div>
+                <div style="font-weight:700;color:var(--accent);margin-top:4px">✅ Two Sum (Easy)</div>
+              </div>
+              <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(0,229,204,0.12);border:1px solid rgba(0,229,204,0.25);border-radius:12px;padding:4px 12px;font-size:0.75rem;font-weight:700;color:var(--accent)">⚡ AUTO</div>
+            </div>
+            <div class="lc-timeline">
+              <div class="lc-timeline-item"><div class="lt-dot done">✓</div><div class="lt-content"><div class="lt-title">LIFE connects to LeetCode GraphQL</div><div class="lt-desc">OAuth-linked at signup, read-only scope</div></div></div>
+              <div class="lc-timeline-item"><div class="lt-dot done">✓</div><div class="lt-content"><div class="lt-title">Background poller runs every 15 min</div><div class="lt-desc">Checks for accepted submissions today</div></div></div>
+              <div class="lc-timeline-item"><div class="lt-dot done">✓</div><div class="lt-content"><div class="lt-title">Submission verified at 00:23 AM</div><div class="lt-desc">Two Sum (Easy) — Accepted · 72ms runtime</div></div></div>
+              <div class="lc-timeline-item"><div class="lt-dot done">✓</div><div class="lt-content"><div class="lt-title">Streak updated → 22 days, +100 pts</div><div class="lt-desc">Points awarded automatically</div></div></div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="manualLcSync()" id="lc-manual-btn">🔄 Force Sync Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELF-STUDY -->
+      <div class="track-panel" id="panel-study">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <div class="track-icon track-study" style="margin-bottom:0">📚</div>
+            <div><h3>Self-Study Track — Quiz Gate</h3><p style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px">Claim you studied. Prove it. 3 MCQs, 60 seconds each.</p></div>
+          </div>
+
+          <div id="quiz-setup">
+            <div style="margin-bottom:16px"><label>What topic did you study today?</label><input type="text" id="quiz-topic-input" placeholder="e.g. Binary Trees, Recursion..." style="margin-top:6px"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+              <button class="btn btn-outline btn-sm" onclick="setTopic('Binary Trees')">Binary Trees</button>
+              <button class="btn btn-outline btn-sm" onclick="setTopic('Dynamic Programming')">Dynamic Programming</button>
+              <button class="btn btn-outline btn-sm" onclick="setTopic('Graph Algorithms')">Graph Algorithms</button>
+              <button class="btn btn-outline btn-sm" onclick="setTopic('System Design')">System Design</button>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">🧠 Generate Quiz (60s per question)</button>
+          </div>
+
+          <div id="quiz-loading" style="display:none">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px">
+              <div class="ai-spinner"></div>
+              <div style="font-weight:600">LangChain generating questions...</div>
+              <div style="font-size:0.82rem;color:var(--text-secondary)">Calibrating difficulty for your topic</div>
+            </div>
+          </div>
+
+          <div id="quiz-active" style="display:none">
+            <div class="quiz-header">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted)">Question <span id="q-num">1</span> of 3</div>
+                <div class="quiz-progress-dots" style="margin-top:6px">
+                  <div class="qp-dot current" id="qd-1"></div>
+                  <div class="qp-dot" id="qd-2"></div>
+                  <div class="qp-dot" id="qd-3"></div>
+                </div>
+              </div>
+              <div class="quiz-timer" id="quiz-timer">60</div>
+            </div>
+            <div class="quiz-question" id="quiz-question"></div>
+            <div id="quiz-options"></div>
+            <button class="btn btn-primary" id="next-q-btn" onclick="nextQuestion()" style="display:none;margin-top:12px">Next Question →</button>
+          </div>
+
+          <div id="quiz-result" style="display:none">
+            <div class="quiz-result">
+              <div style="font-size:4rem;margin-bottom:16px" id="result-icon">🎉</div>
+              <h2 id="result-title">Quiz Passed!</h2>
+              <p id="result-desc" style="color:var(--text-secondary);margin:8px 0 20px"></p>
+              <div id="result-actions"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOM -->
+      <div class="track-panel" id="panel-custom">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <div class="track-icon track-custom" style="margin-bottom:0">🎯</div>
+            <div><h3>Custom Track — Morning Run</h3><p style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px">Log any habit. Upload evidence. AI narrates it.</p></div>
+          </div>
+          <div style="margin-bottom:14px"><label>Describe what you did today</label><textarea id="custom-desc" rows="3" placeholder="e.g. Ran 5km around campus..." style="margin-top:6px;resize:none"></textarea></div>
+          <div class="custom-upload" id="custom-upload-box" onclick="simulateCustomUpload()">
+            <div style="font-size:2.5rem;margin-bottom:10px">📁</div>
+            <div style="font-weight:600;margin-bottom:4px">Upload evidence</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Photo, screenshot or short video · Max 20MB</div>
+          </div>
+          <div id="custom-uploaded" style="display:none;margin-top:12px" class="feed-verdict verdict-pass">✅ Evidence uploaded — AI narration in progress</div>
+          <button class="btn btn-primary" onclick="submitCustom()" style="margin-top:16px">🤖 Submit for AI Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GYM MODAL -->
+  <div class="modal-overlay" id="modal-gym">
+    <div class="modal">
+      <div class="modal-header"><h3>🏋️ Gym Verification</h3><button class="modal-close" onclick="closeModal('modal-gym')">✕</button></div>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px">Gemini Vision analyzes your photo + gesture to verify your gym session.</p>
+      <div class="camera-box" id="camera-preview" onclick="capturePhoto()">
+        <div class="camera-corners"></div>
+        <div id="camera-content" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <div style="font-size:3rem">📷</div>
+          <div style="color:var(--text-secondary);font-size:0.88rem">Tap to simulate camera capture</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Show gym equipment + raise your fist ✊</div>
+        </div>
+      </div>
+      <div id="gym-actions" style="margin-top:16px;display:none">
+        <div id="conf-sec" style="display:none;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px"><span>AI Confidence</span><span id="conf-pct" style="font-weight:700;color:var(--accent)">0%</span></div>
+          <div class="confidence-bar"><div class="confidence-fill confidence-high" id="conf-bar" style="width:0%"></div></div>
+        </div>
+        <div id="gym-verdict" style="display:none;margin-bottom:12px"></div>
+        <div id="gym-btn-row" style="display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="analyzeGym()" id="analyze-btn">🤖 Analyze with AI</button>
+          <button class="btn btn-outline" onclick="retakePhoto()">Retake</button>
+        </div>
+      </div>
+      <div id="gym-loader" style="display:none;flex-direction:column;align-items:center;gap:16px;padding:32px">
+        <div class="ai-spinner"></div>
+        <div style="font-size:0.88rem;color:var(--text-secondary)">Gemini Vision analyzing...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Check URL param for track
+    const urlTrack = new URLSearchParams(window.location.search).get('track');
+    if (urlTrack) {
+      const map = { study: 'study', lc: 'lc', custom: 'custom', gym: 'gym' };
+      if (map[urlTrack]) { switchTrack(map[urlTrack], document.getElementById('tsc-' + map[urlTrack])); }
+    }
+
+    function switchTrack(id, el) {
+      document.querySelectorAll('.track-select-card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.track-panel').forEach(p => p.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const panel = document.getElementById('panel-' + id);
+      if (panel) panel.classList.add('active');
+    }
+    function geoVerify() {
+      window.LIFE.showToast('GPS: You are 23m from "SNUC Fitness" gym — Auto-verifying...', 'info', '📍');
+      setTimeout(() => { window.LIFE.awardPoints(150,'GPS auto-verified'); window.LIFE.launchConfetti(); document.getElementById('gym-track-status').innerHTML='✅ Verified'; document.getElementById('gym-track-status').className='today-status today-done'; }, 2000);
+    }
+    function manualLcSync() {
+      const btn = document.getElementById('lc-manual-btn'); btn.disabled=true; btn.textContent='Syncing...';
+      setTimeout(() => { window.LIFE.showToast('LeetCode synced! Longest Palindromic Substring detected.','success','💻'); btn.disabled=false; btn.textContent='🔄 Force Sync Now'; }, 2200);
+    }
+
+    // QUIZ
+    const quizBank = [
+      { q:'What is the time complexity of traversing a binary tree using BFS?', options:['O(log n)','O(n)','O(n²)','O(2ⁿ)'], answer:1 },
+      { q:'Which data structure is used to implement BFS on a binary tree?', options:['Stack','Heap','Queue','Linked List'], answer:2 },
+      { q:'What property defines a valid Binary Search Tree?', options:['Left > Root > Right','Left < Root < Right','All nodes equal depth','Root is always largest'], answer:1 },
+    ];
+    let currentQ=0, score=0, timerInterval=null, timeLeft=60, selectedOpt=null, quizTopic='';
+    function setTopic(t) { document.getElementById('quiz-topic-input').value=t; }
+    function startQuiz() {
+      quizTopic = document.getElementById('quiz-topic-input').value.trim();
+      if (!quizTopic) { window.LIFE.showToast('Enter a study topic first!','error'); return; }
+      document.getElementById('quiz-setup').style.display='none';
+      document.getElementById('quiz-loading').style.display='block';
+      currentQ=0; score=0;
+      setTimeout(() => {
+        document.getElementById('quiz-loading').style.display='none';
+        document.getElementById('quiz-active').style.display='block';
+        renderQ(); startTimer();
+      }, 1500);
+    }
+    function startTimer() {
+      timeLeft=60; selectedOpt=null;
+      clearInterval(timerInterval);
+      const el=document.getElementById('quiz-timer');
+      timerInterval=setInterval(() => {
+        el.textContent=--timeLeft;
+        if(timeLeft<=15) el.className='quiz-timer warning';
+        if(timeLeft<=5) el.className='quiz-timer danger';
+        if(timeLeft<=0) { clearInterval(timerInterval); nextQuestion(); }
+      },1000);
+    }
+    function renderQ() {
+      const q=quizBank[currentQ];
+      document.getElementById('q-num').textContent=currentQ+1;
+      document.getElementById('quiz-question').textContent=q.q;
+      document.getElementById('quiz-options').innerHTML=q.options.map((o,i)=>`<div class="quiz-option" id="opt-${i}" onclick="selectOpt(${i})"><div class="option-letter">${'ABCD'[i]}</div><div>${o}</div></div>`).join('');
+      document.getElementById('next-q-btn').style.display='none';
+      document.getElementById('quiz-timer').className='quiz-timer';
+      [0,1,2].forEach(i=>{ const d=document.getElementById('qd-'+(i+1)); if(d) d.className='qp-dot'+(i<currentQ?' done':i===currentQ?' current':''); });
+    }
+    function selectOpt(idx) {
+      if(selectedOpt!==null) return;
+      selectedOpt=idx;
+      const q=quizBank[currentQ];
+      document.querySelectorAll('.quiz-option').forEach((el,i)=>{ if(i===q.answer) el.classList.add('correct'); else if(i===idx&&i!==q.answer) el.classList.add('wrong'); });
+      if(idx===q.answer) score++;
+      document.getElementById('next-q-btn').style.display='inline-flex';
+    }
+    function nextQuestion() {
+      clearInterval(timerInterval);
+      currentQ++;
+      if(currentQ<quizBank.length) { selectedOpt=null; renderQ(); startTimer(); }
+      else { showQuizResult(); }
+    }
+    function showQuizResult() {
+      document.getElementById('quiz-active').style.display='none';
+      document.getElementById('quiz-result').style.display='block';
+      const passed=score>=2;
+      document.getElementById('result-icon').textContent=passed?'🎉':'😔';
+      document.getElementById('result-title').textContent=passed?`Quiz Passed! ${score}/3 Correct`:`Quiz Failed — ${score}/3`;
+      document.getElementById('result-desc').textContent=passed?`+200 LIFE Points awarded. Your "${quizTopic}" streak continues!`:'Need 2/3 to pass. Use a Streak Ticket to save your streak.';
+      document.getElementById('result-actions').innerHTML=passed
+        ?'<button class="btn btn-primary" onclick="window.LIFE.awardPoints(200,\'Self-study quiz passed\');window.LIFE.launchConfetti()">Claim +200 pts 🎉</button>'
+        :'<div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-gold" onclick="window.LIFE.showToast(\'Streak Ticket used! 1 remaining.\',\'warning\',\'🎟️\')">🎟️ Use Streak Ticket</button><button class="btn btn-outline" onclick="document.getElementById(\'quiz-result\').style.display=\'none\';document.getElementById(\'quiz-setup\').style.display=\'block\'">Retry</button></div>';
+    }
+
+    // GYM CAMERA
+    let photoCaptured=false;
+    function capturePhoto() {
+      if(photoCaptured) return; photoCaptured=true;
+      document.getElementById('camera-preview').style.cssText+='border-style:solid;border-color:var(--accent)';
+      document.getElementById('camera-content').innerHTML='<div style="font-size:5rem">🏋️</div><div style="color:var(--accent);font-size:0.85rem;font-weight:600">Photo captured ✓</div>';
+      document.getElementById('gym-actions').style.display='block';
+    }
+    function retakePhoto() {
+      photoCaptured=false;
+      document.getElementById('camera-preview').style.borderStyle='dashed';
+      document.getElementById('camera-content').innerHTML='<div style="font-size:3rem">📷</div><div style="color:var(--text-secondary);font-size:0.88rem">Tap to simulate capture</div>';
+      document.getElementById('gym-actions').style.display='none';
+      document.getElementById('conf-sec').style.display='none';
+      document.getElementById('gym-verdict').style.display='none';
+    }
+    function analyzeGym() {
+      document.getElementById('analyze-btn').disabled=true;
+      document.getElementById('gym-loader').style.display='flex';
+      document.getElementById('gym-btn-row').style.display='none';
+      const confidence=Math.floor(Math.random()*35+60);
+      setTimeout(()=>{
+        document.getElementById('gym-loader').style.display='none';
+        document.getElementById('conf-sec').style.display='block';
+        document.getElementById('gym-verdict').style.display='block';
+        document.getElementById('gym-btn-row').style.display='flex';
+        document.getElementById('analyze-btn').style.display='none';
+        setTimeout(()=>{
+          document.getElementById('conf-bar').style.width=confidence+'%';
+          document.getElementById('conf-bar').className='confidence-fill '+(confidence>=85?'confidence-high':'confidence-mid');
+          document.getElementById('conf-pct').textContent=confidence+'%';
+        },100);
+        const v=confidence>=85?'pass':confidence>=50?'jury':'fail';
+        if(v==='pass'){
+          document.getElementById('gym-verdict').innerHTML='<div class="feed-verdict verdict-pass"><strong>✅ Verified!</strong> Gym equipment + pose gesture detected.</div>';
+          setTimeout(()=>{ window.LIFE.awardPoints(150,'Gym verified'); window.LIFE.launchConfetti(); closeModal('modal-gym'); },1800);
+        } else if(v==='jury'){
+          document.getElementById('gym-verdict').innerHTML='<div class="feed-verdict verdict-jury"><strong>⚖️ Sent to Jury</strong> Borderline confidence — 3 peers will review.</div>';
+          window.LIFE.showToast('Sent to Jury! Check Community > Jury Duty.','warning','⚖️');
+        } else {
+          document.getElementById('gym-verdict').innerHTML='<div class="feed-verdict verdict-fail"><strong>❌ Failed</strong> No gym environment detected. Try again.</div>';
+        }
+      },2800);
+    }
+
+    // CUSTOM
+    let customUploaded=false;
+    function simulateCustomUpload(){
+      if(customUploaded) return; customUploaded=true;
+      document.getElementById('custom-upload-box').innerHTML='<div style="font-size:2.5rem">✅</div><div style="font-weight:600;color:var(--accent)">morning_run_evidence.jpg uploaded</div>';
+      document.getElementById('custom-uploaded').style.display='block';
+    }
+    function submitCustom(){
+      const d=document.getElementById('custom-desc').value.trim();
+      if(!d){window.LIFE.showToast('Describe your habit first!','error');return;}
+      if(!customUploaded){window.LIFE.showToast('Upload evidence first!','error');return;}
+      window.LIFE.showToast('Submitted! AI analyzing...','info','🤖');
+      setTimeout(()=>{ window.LIFE.awardPoints(120,'Custom habit verified'); window.LIFE.launchConfetti(); window.LIFE.showToast('AI: High-confidence outdoor running detected! ✅','success'); },2500);
+    }
+
+    function openModal(id){document.getElementById(id).classList.add('open');}
+    function closeModal(id){document.getElementById(id).classList.remove('open');}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));});
+  </script>
+</body>
+</html>

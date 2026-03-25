@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewards — LIFE</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .rewards-hero{background:linear-gradient(135deg,rgba(245,200,66,0.08),rgba(155,89,182,0.05));border:1px solid rgba(245,200,66,0.2);border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .rewards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:18px;margin-bottom:32px}
+    .r-section-title{margin:28px 0 16px;display:flex;align-items:center;gap:10px}
+    .r-section-line{flex:1;height:1px;background:var(--border)}
+    .brand-bg{display:flex;align-items:center;justify-content:center;font-size:2.2rem;width:56px;height:56px;border-radius:14px;margin-bottom:14px}
+    .track-label{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+    .tl-sports{background:rgba(255,107,53,0.15);color:#ff8c5c;border:1px solid rgba(255,107,53,0.3)}
+    .tl-study{background:rgba(0,229,204,0.12);color:var(--accent);border:1px solid rgba(0,229,204,0.3)}
+    .tl-selfhelp{background:rgba(155,89,182,0.15);color:#c39bd3;border:1px solid rgba(155,89,182,0.3)}
+    .rcard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:var(--transition);position:relative;overflow:hidden}
+    .rcard.unlocked:hover{border-color:var(--border-glow);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,229,204,0.1)}
+    .rcard.locked{pointer-events:none}
+    .lock-over{position:absolute;inset:0;background:rgba(7,7,15,0.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(2px);border-radius:var(--radius)}
+    .coupon-box{display:none;background:linear-gradient(135deg,rgba(0,229,204,0.08),rgba(155,89,182,0.05));border:1px solid var(--border-glow);border-radius:var(--radius-sm);padding:12px;margin-top:10px;text-align:center}
+    .coupon-code{font-family:var(--font-head);font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:0.15em}
+    .tier-road{display:flex;justify-content:space-between;position:relative;margin-top:20px}
+    .tier-road::before{content:'';position:absolute;top:18px;left:0;right:0;height:2px;background:var(--border);z-index:0}
+    .trstep{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1}
+    .trstep-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:2px solid var(--border);background:var(--bg-base)}
+    .trstep.done .trstep-dot{border-color:var(--accent);background:rgba(0,229,204,0.1)}
+    .trstep.current .trstep-dot{border-color:var(--gold);background:rgba(245,200,66,0.1);box-shadow:0 0 12px rgba(245,200,66,0.3)}
+    .trstep-lbl{font-size:0.7rem;font-weight:700;color:var(--text-muted)}
+    .trstep.done .trstep-lbl{color:var(--accent)}.trstep.current .trstep-lbl{color:var(--gold)}
+    .filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .fchip{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:0.82rem;cursor:pointer;font-family:var(--font-head);font-weight:600;transition:var(--transition)}
+    .fchip:hover,.fchip.active{background:var(--accent);color:#07070f;border-color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div id="toast-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><div class="logo-icon">⚡</div>LIFE</a>
+    <ul class="navbar-nav">
+      <li><a href="dashboard.html">🏠 Dashboard</a></li>
+      <li><a href="habits.html">✅ Habits</a></li>
+      <li><a href="community.html">👥 Community</a></li>
+      <li><a href="rewards.html" class="active">🎁 Rewards</a></li>
+    </ul>
+    <div class="navbar-user">
+      <div class="user-points">💰 3,420</div>
+      <span class="tier-badge tier-grind">⚡ Grind</span>
+      <div class="user-avatar" style="background:linear-gradient(135deg,#00e5cc,#9b59b6)">RS</div>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <!-- HEADER -->
+      <div class="rewards-hero">
+        <div><h2 style="margin-bottom:6px">🎁 Rewards Store</h2><p style="color:var(--text-secondary);font-size:0.88rem">Real rewards unlocked by real streaks. No grinding — just showing up.</p></div>
+        <div style="text-align:right">
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px">Your balance</div>
+          <div style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:var(--gold)">💰 3,420</div>
+          <span class="tier-badge tier-grind" style="margin-top:4px;display:inline-block">⚡ Grind</span>
+        </div>
+      </div>
+
+      <!-- TIER ROAD -->
+      <div class="card" style="margin-bottom:28px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>Your Tier Journey</h3>
+          <div style="font-size:0.82rem;color:var(--text-muted)">1,580 pts to 💎 Elite</div>
+        </div>
+        <div class="xp-bar-wrap" style="margin-bottom:20px"><div class="xp-bar-fill" id="tier-bar" style="width:0%"></div></div>
+        <div class="tier-road">
+          <div class="trstep done"><div class="trstep-dot">🌱</div><div class="trstep-lbl">Rookie</div><div style="font-size:0.65rem;color:var(--text-muted)">0 pts</div></div>
+          <div class="trstep current"><div class="trstep-dot">⚡</div><div class="trstep-lbl">Grind</div><div style="font-size:0.65rem;color:var(--gold)">1,000 pts</div></div>
+          <div class="trstep"><div class="trstep-dot">💎</div><div class="trstep-lbl">Elite</div><div style="font-size:0.65rem;color:var(--text-muted)">5,000 pts</div></div>
+          <div class="trstep"><div class="trstep-dot">👑</div><div class="trstep-lbl">Legend</div><div style="font-size:0.65rem;color:var(--text-muted)">10,000 pts</div></div>
+        </div>
+      </div>
+
+      <!-- FILTER -->
+      <div class="filter-chips">
+        <button class="fchip active" onclick="filter('all',this)">All Rewards</button>
+        <button class="fchip" onclick="filter('sports',this)">🏋️ Sports</button>
+        <button class="fchip" onclick="filter('study',this)">💻 Study</button>
+        <button class="fchip" onclick="filter('selfhelp',this)">📖 Self-Help</button>
+      </div>
+
+      <!-- SPORTS -->
+      <div class="reward-section sports" id="sec-sports">
+        <div class="r-section-title"><span style="font-size:1.4rem">🏋️</span><h3>Sports Track Rewards</h3><div class="r-section-line"></div></div>
+        <div class="rewards-grid">
+          <!-- MuscleBlaze -->
+          <div class="rcard locked">
+            <span class="track-label tl-sports">🏋️ Sports</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(255,107,53,0.15),rgba(255,71,87,0.08))">💪</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">MuscleBlaze</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">20% Off — Whey Protein or Creatine</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Partner discount for verified 30-day gym streaks. Exclusive LIFE promo code.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free with streak</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 30-day verified gym streak</div>
+            <div style="margin-bottom:8px">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px">Streak progress: 14/30 days</div>
+              <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:47%;background:linear-gradient(90deg,#ff6b35,var(--gold))"></div></div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 30-day streak needed</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">30-day gym streak only</div></div>
+          </div>
+          <!-- MyProtein -->
+          <div class="rcard locked">
+            <span class="track-label tl-sports">🏋️ Sports</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(52,152,219,0.15),rgba(52,152,219,0.05))">🥛</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">MyProtein</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">25% Off — Protein & Supplements</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Exclusive partner discount for LIFE users with an active 30-day streak.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free with streak</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 30-day verified gym streak</div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 30-day streak needed</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">30-day gym streak only</div></div>
+          </div>
+          <!-- Cult.fit -->
+          <div class="rcard locked">
+            <span class="track-label tl-sports">🏋️ Sports</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(155,89,182,0.15),rgba(155,89,182,0.05))">🏟️</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Cult.fit</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">Free Weekend Gym Pass</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Legend tier users redeem 5,000 pts for a free weekend pass to a premium Cult.fit facility.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">💰 5,000 pts</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 Legend tier + 5,000 LIFE points</div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 👑 Legend tier only</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">👑 Legend tier only</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDY -->
+      <div class="reward-section study" id="sec-study">
+        <div class="r-section-title"><span style="font-size:1.4rem">💻</span><h3>Study Track Rewards</h3><div class="r-section-line"></div></div>
+        <div class="rewards-grid">
+          <!-- AWS -->
+          <div class="rcard locked">
+            <span class="track-label tl-study">💻 Study</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(255,153,0,0.15),rgba(255,153,0,0.05))">☁️</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">AWS</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">$50 AWS Cloud Credits</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Reaching Elite tier unlocks $50 in AWS credits for hosting your personal project portfolio.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free with tier</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 💎 Elite tier required</div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 💎 Elite tier only</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">💎 Elite tier only</div></div>
+          </div>
+          <!-- DigitalOcean -->
+          <div class="rcard locked">
+            <span class="track-label tl-study">💻 Study</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(0,105,255,0.15),rgba(0,105,255,0.05))">🌊</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">DigitalOcean</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">$50 DigitalOcean Credits</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Elite tier alternative: host your apps on DigitalOcean droplets with $50 in cloud credits.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free with tier</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 💎 Elite tier required</div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 💎 Elite tier only</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">💎 Elite tier only</div></div>
+          </div>
+          <!-- LeetCode Premium -->
+          <div class="rcard locked">
+            <span class="track-label tl-study">💻 Study</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(255,161,22,0.15),rgba(255,161,22,0.05))">🧑‍💻</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">LeetCode</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">1-Month LeetCode Premium</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">30 days of verified coding auto-synced via LeetCode GraphQL unlocks a free Premium trial.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free with streak</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 30-day verified LeetCode streak</div>
+            <div style="margin-bottom:8px">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px">Streak progress: 22/30 days</div>
+              <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:73%;background:linear-gradient(90deg,#ff6b35,var(--gold))"></div></div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 8 more days needed</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">30-day LeetCode streak</div></div>
+          </div>
+          <!-- GitHub Copilot -->
+          <div class="rcard unlocked" id="rc-copilot">
+            <span class="track-label tl-study">💻 Study</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(100,100,120,0.3),rgba(60,60,80,0.2))">🤖</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">GitHub Copilot</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">1-Month GitHub Copilot</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">22+ days of verified coding unlocks a GitHub Copilot Individual trial — AI pair programming free.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free — unlocked!</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 ⚡ Grind tier + 20-day streak ✅</div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center" id="btn-copilot" onclick="redeem('copilot','GitHub Copilot','LIFE-GH-COP-30','30 days from activation')">🎁 Redeem Now</button>
+            <div class="coupon-box" id="coupon-copilot"><div class="coupon-code">LIFE-GH-COP-30</div><div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">30 days from activation</div></div>
+          </div>
+          <!-- Coffee -->
+          <div class="rcard unlocked" id="rc-coffee">
+            <span class="track-label tl-study">💻 Study</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(139,90,43,0.2),rgba(101,67,33,0.1))">☕</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Campus Café</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">Free Black Coffee</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">5,000 LIFE points = one free black coffee at partner campus cafés during finals week. Fuel the grind.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">💰 3,420 / 5,000 pts</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px">🔓 5,000 LIFE points</div>
+            <div style="margin-bottom:14px">
+              <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:68%;background:linear-gradient(90deg,#8b5a2b,var(--gold))"></div></div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 Need 1,580 more pts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELF-HELP -->
+      <div class="reward-section selfhelp" id="sec-selfhelp">
+        <div class="r-section-title"><span style="font-size:1.4rem">📖</span><h3>Self-Help Track Rewards</h3><div class="r-section-line"></div></div>
+        <div class="rewards-grid">
+          <!-- Notion -->
+          <div class="rcard unlocked" id="rc-notion">
+            <span class="track-label tl-selfhelp">📖 Self-Help</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(200,200,220,0.04))">📝</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Notion</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">3 Months Notion Pro</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">7-day self-help streak unlocks a sponsored discount on Notion Pro to organize your life.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">💰 2,000 pts — unlocked!</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 7-day streak + 2,000 pts ✅</div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center" id="btn-notion" onclick="redeem('notion','Notion Pro','LIFE-NOTION-3MO','3 months from activation')">🎁 Redeem Now</button>
+            <div class="coupon-box" id="coupon-notion"><div class="coupon-code">LIFE-NOTION-3MO</div><div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">3 months from activation</div></div>
+          </div>
+          <!-- Obsidian -->
+          <div class="rcard locked">
+            <span class="track-label tl-selfhelp">📖 Self-Help</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(155,89,182,0.15),rgba(100,50,180,0.08))">💎</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Obsidian</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">6 Months Obsidian Sync</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Reach Elite tier to unlock 6 months of Obsidian Sync — your second brain, always synced.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">🎟️ Free with tier</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 💎 Elite tier required</div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>🔒 💎 Elite tier only</button>
+            <div class="lock-over"><div style="font-size:24px">🔒</div><div style="font-size:0.78rem;color:var(--text-secondary);text-align:center;font-weight:600">💎 Elite tier only</div></div>
+          </div>
+          <!-- Audible -->
+          <div class="rcard unlocked" id="rc-audible">
+            <span class="track-label tl-selfhelp">📖 Self-Help</span>
+            <div class="brand-bg" style="background:linear-gradient(135deg,rgba(255,165,0,0.12),rgba(255,140,0,0.05))">🎧</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:4px">Audible</div>
+            <h4 style="font-size:0.95rem;margin-bottom:6px;line-height:1.4">1 Free Audiobook Credit</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">7-day reading streak unlocks a free Audible credit. Keep knowledge flowing beyond screens.</p>
+            <div style="font-size:0.88rem;color:var(--gold);font-weight:700;margin-bottom:4px">💰 1,500 pts — unlocked!</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:14px">🔓 7-day streak + 1,500 pts ✅</div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center" id="btn-audible" onclick="redeem('audible','Audible','LIFE-AUDIBLE-FREE','Single credit · 30 days validity')">🎁 Redeem Now</button>
+            <div class="coupon-box" id="coupon-audible"><div class="coupon-code">LIFE-AUDIBLE-FREE</div><div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">Single credit · 30 days validity</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    setTimeout(() => { document.getElementById('tier-bar').style.width = '49%'; }, 400);
+
+    function filter(track, btn) {
+      document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.reward-section').forEach(s=>{
+        s.style.display = (track==='all' || s.classList.contains(track)) ? 'block' : 'none';
+      });
+    }
+
+    function redeem(id, brand, coupon, expiry) {
+      const btn = document.getElementById('btn-'+id);
+      const box = document.getElementById('coupon-'+id);
+      btn.textContent = '✅ Redeemed!';
+      btn.disabled = true;
+      btn.style.background = 'rgba(46,204,113,0.15)';
+      btn.style.color = '#2ecc71';
+      btn.style.border = '1px solid rgba(46,204,113,0.3)';
+      box.style.display = 'block';
+      window.LIFE.showToast(`🎁 ${brand} redeemed! Code: ${coupon}`, 'success');
+      window.LIFE.launchConfetti();
+    }
+  </script>
+</body>
+</html>

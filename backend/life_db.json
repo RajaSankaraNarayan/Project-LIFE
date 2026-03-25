@@ -1,0 +1,241 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "raja",
+      "email": "raja@snuc.edu",
+      "password": "demo123",
+      "name": "Raja S",
+      "points": 3540,
+      "streak": 14,
+      "tier": 2,
+      "streak_tickets": 2,
+      "squad_code": "SNUC26",
+      "created_at": "2026-01-01"
+    },
+    {
+      "id": 2,
+      "username": "loki",
+      "email": "loki@snuc.ed",
+      "password": "lokisonthor",
+      "name": "loki",
+      "points": 100,
+      "streak": 0,
+      "tier": 1,
+      "streak_tickets": 0,
+      "squad_code": "SNUC26",
+      "created_at": "2026-03-26T02:39:22.175721"
+    },
+    {
+      "id": 3,
+      "username": "aryan",
+      "email": "ary@snuc.ed",
+      "password": "qwerty",
+      "name": "aryan ",
+      "points": 300,
+      "streak": 0,
+      "tier": 1,
+      "streak_tickets": 2,
+      "squad_code": "SNUC26",
+      "created_at": "2026-03-26T02:42:48.706063"
+    }
+  ],
+  "habits": {
+    "1": {
+      "gym": {
+        "streak": 14,
+        "today": false,
+        "week": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "leetcode": {
+        "streak": 22,
+        "today": true,
+        "last_problem": "Two Sum (Easy)"
+      },
+      "study": {
+        "streak": 7,
+        "today": false,
+        "topic": ""
+      },
+      "custom": {
+        "streak": 4,
+        "today": true,
+        "desc": "Morning Run"
+      }
+    },
+    "2": {
+      "gym": {
+        "streak": 0,
+        "today": false,
+        "week": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "leetcode": {
+        "streak": 1,
+        "today": true,
+        "last_problem": "Longest Substring (Medium)"
+      },
+      "study": {
+        "streak": 0,
+        "today": false,
+        "topic": ""
+      },
+      "custom": {
+        "streak": 0,
+        "today": false,
+        "desc": ""
+      }
+    },
+    "3": {
+      "gym": {
+        "streak": 0,
+        "today": false,
+        "week": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "leetcode": {
+        "streak": 0,
+        "today": false,
+        "last_problem": ""
+      },
+      "study": {
+        "streak": 1,
+        "today": true,
+        "topic": ""
+      },
+      "custom": {
+        "streak": 0,
+        "today": false,
+        "desc": ""
+      }
+    }
+  },
+  "jury_queue": [
+    {
+      "id": "j1",
+      "user": "Anon #47",
+      "track": "Gym",
+      "img": "\ud83c\udfcb\ufe0f",
+      "confidence": 67,
+      "pass_votes": 3,
+      "fail_votes": 1,
+      "total": 5,
+      "resolved": false
+    },
+    {
+      "id": "j2",
+      "user": "Anon #22",
+      "track": "Study",
+      "img": "\ud83d\udcd6",
+      "confidence": 59,
+      "pass_votes": 3,
+      "fail_votes": 3,
+      "total": 5,
+      "resolved": true
+    },
+    {
+      "id": "j462",
+      "user": "Anon #23",
+      "track": "Gym",
+      "img": "\ud83c\udfcb\ufe0f",
+      "confidence": 56,
+      "pass_votes": 0,
+      "fail_votes": 0,
+      "total": 3,
+      "resolved": false
+    },
+    {
+      "id": "j184",
+      "user": "Anon #15",
+      "track": "Gym",
+      "img": "\ud83c\udfcb\ufe0f",
+      "confidence": 61,
+      "pass_votes": 0,
+      "fail_votes": 0,
+      "total": 3,
+      "resolved": false
+    },
+    {
+      "id": "j323",
+      "user": "Anon #47",
+      "track": "Gym",
+      "img": "\ud83c\udfcb\ufe0f",
+      "confidence": 65,
+      "pass_votes": 0,
+      "fail_votes": 0,
+      "total": 3,
+      "resolved": false
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": 10,
+      "name": "Arjun M",
+      "initials": "AM",
+      "color": "#9b59b6",
+      "points": 4820,
+      "streak": 28,
+      "tier": 3
+    },
+    {
+      "id": 11,
+      "name": "Priya K",
+      "initials": "PK",
+      "color": "#3498db",
+      "points": 3950,
+      "streak": 21,
+      "tier": 3
+    },
+    {
+      "id": 1,
+      "name": "Raja S",
+      "initials": "RS",
+      "color": "#00e5cc",
+      "points": 3420,
+      "streak": 14,
+      "tier": 2
+    },
+    {
+      "id": 12,
+      "name": "Sneha V",
+      "initials": "SV",
+      "color": "#e91e8c",
+      "points": 2790,
+      "streak": 9,
+      "tier": 2
+    },
+    {
+      "id": 13,
+      "name": "Dev A",
+      "initials": "DA",
+      "color": "#2ecc71",
+      "points": 1840,
+      "streak": 5,
+      "tier": 1
+    }
+  ],
+  "redeemed_rewards": {},
+  "next_user_id": 4
+}

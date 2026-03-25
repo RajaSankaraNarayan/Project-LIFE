@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LIFE</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dashboard-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+    @media(max-width:1000px){.dashboard-grid{grid-template-columns:1fr}}
+    .user-hero{background:linear-gradient(135deg,rgba(0,229,204,0.08),rgba(155,89,182,0.05));border:1px solid var(--border-glow);border-radius:var(--radius-lg);padding:28px;margin-bottom:24px;display:flex;align-items:center;gap:24px}
+    .user-hero-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#00e5cc,#9b59b6);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:white;border:3px solid rgba(0,229,204,0.4);flex-shrink:0}
+    .user-hero-info{flex:1}
+    .user-hero-name{font-family:var(--font-head);font-size:1.5rem;font-weight:800;margin-bottom:4px}
+    .user-hero-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+    .streak-display{display:flex;align-items:center;gap:6px;background:rgba(255,107,53,0.12);border:1px solid rgba(255,107,53,0.3);border-radius:20px;padding:6px 14px;font-weight:700;font-size:0.88rem;color:#ff8c5c}
+    .tickets-display{display:flex;align-items:center;gap:6px;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.25);border-radius:20px;padding:6px 14px;font-weight:600;font-size:0.82rem;color:var(--gold)}
+    .xp-row{display:flex;align-items:center;gap:12px}
+    .xp-label{font-size:0.78rem;color:var(--text-muted);white-space:nowrap}
+    .habits-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+    @media(max-width:600px){.habits-grid{grid-template-columns:1fr}}
+    .habit-streak{font-size:0.78rem;color:var(--text-muted);margin-top:4px}
+    .habit-status-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .today-status{font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:4px}
+    .today-done{color:#2ecc71}.today-pending{color:var(--gold)}
+    .week-dots{display:flex;gap:4px}
+    .week-dot{width:8px;height:8px;border-radius:50%}
+    .week-dot.done{background:var(--accent)}.week-dot.miss{background:var(--border)}.week-dot.pending{background:var(--gold)}
+    .lc-auto{background:linear-gradient(135deg,rgba(0,229,204,0.06),rgba(52,152,219,0.04));border:1px solid rgba(0,229,204,0.2);border-radius:var(--radius);padding:18px;margin-bottom:24px}
+    .lc-auto-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .auto-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(0,229,204,0.12);border:1px solid rgba(0,229,204,0.25);border-radius:12px;padding:3px 10px;font-size:0.72rem;font-weight:700;color:var(--accent)}
+    .feed-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:sticky;top:80px}
+    .squad-member-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+    .squad-member-row:last-child{border-bottom:none}
+    .sm-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:white;flex-shrink:0}
+    .sm-info{flex:1}
+    .sm-name{font-size:0.85rem;font-weight:600}
+    .sm-checks{display:flex;gap:4px;font-size:0.75rem}
+    .check-icon{opacity:0.3}.check-icon.done{opacity:1}
+    .emergency-halt{background:rgba(255,71,87,0.06);border:1px solid rgba(255,71,87,0.2);border-radius:var(--radius);padding:16px;margin-top:16px;text-align:center}
+    .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div id="toast-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><div class="logo-icon">⚡</div>LIFE</a>
+    <ul class="navbar-nav">
+      <li><a href="dashboard.html" class="active">🏠 Dashboard</a></li>
+      <li><a href="habits.html">✅ Habits</a></li>
+      <li><a href="community.html">👥 Community</a></li>
+      <li><a href="rewards.html">🎁 Rewards</a></li>
+    </ul>
+    <div class="navbar-user">
+      <div class="user-points">💰 3,420</div>
+      <span class="tier-badge tier-grind">⚡ Grind</span>
+      <div class="user-avatar" style="background:linear-gradient(135deg,#00e5cc,#9b59b6)">RS</div>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <!-- USER HERO -->
+      <div class="user-hero">
+        <div class="user-hero-avatar">RS</div>
+        <div class="user-hero-info">
+          <div class="user-hero-name">Raja S <span class="tier-badge tier-grind" style="font-size:0.8rem">⚡ Grind</span></div>
+          <div class="user-hero-meta">
+            <div class="streak-display"><span class="flame-icon">🔥</span> 14-day streak</div>
+            <div class="tickets-display">🎟️ 2 streak tickets</div>
+            <div class="stat-chip">💰 3,420 LIFE pts</div>
+          </div>
+          <div class="xp-row">
+            <span class="xp-label">Grind → Elite</span>
+            <div class="xp-bar-wrap" style="flex:1"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+            <span class="xp-label">49%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- LEFT -->
+        <div>
+          <!-- LEETCODE AUTO BANNER -->
+          <div class="lc-auto">
+            <div class="lc-auto-header">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px">💻 LeetCode — <span class="auto-badge">⚡ AUTOMATIC</span></div>
+                <div style="font-weight:700;color:var(--text-primary)" id="lc-problem-name">Two Sum (Easy)</div>
+                <div style="font-size:0.78rem;color:var(--text-muted)">Streak: 22 days · Last synced: midnight</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="syncLeetcode()" id="lc-sync-btn">Sync Now</button>
+            </div>
+            <div class="feed-verdict verdict-pass" style="display:inline-flex">✅ Verified — Today's submission detected</div>
+          </div>
+
+          <!-- HABIT TRACKS -->
+          <div class="section-header">
+            <h3>Today's Habit Tracks</h3>
+            <span style="font-size:0.82rem;color:var(--text-muted)">March 26, 2026</span>
+          </div>
+          <div class="habits-grid">
+            <div class="habit-card pending" id="gym-card" onclick="openModal('modal-gym')" style="cursor:pointer">
+              <div class="track-icon track-sports">🏋️</div>
+              <div style="font-weight:700;margin-bottom:2px">Gym Session</div>
+              <div class="habit-streak">🔥 14-day streak</div>
+              <div class="habit-status-row">
+                <div class="today-status today-pending" id="gym-status">⏳ Pending</div>
+                <div class="week-dots">
+                  <div class="week-dot done"></div><div class="week-dot done"></div><div class="week-dot done"></div>
+                  <div class="week-dot done"></div><div class="week-dot miss"></div><div class="week-dot done"></div>
+                  <div class="week-dot pending"></div>
+                </div>
+              </div>
+            </div>
+            <div class="habit-card verified">
+              <div class="track-icon track-study">💻</div>
+              <div style="font-weight:700;margin-bottom:2px">LeetCode</div>
+              <div class="habit-streak">🔥 22-day streak</div>
+              <div class="habit-status-row">
+                <div class="today-status today-done">✅ Auto-Verified</div>
+                <div class="week-dots">
+                  <div class="week-dot done"></div><div class="week-dot done"></div><div class="week-dot done"></div>
+                  <div class="week-dot done"></div><div class="week-dot done"></div><div class="week-dot done"></div>
+                  <div class="week-dot done"></div>
+                </div>
+              </div>
+            </div>
+            <div class="habit-card pending" onclick="window.location.href='habits.html?track=study'" style="cursor:pointer">
+              <div class="track-icon track-study">📚</div>
+              <div style="font-weight:700;margin-bottom:2px">Self-Study</div>
+              <div class="habit-streak">🔥 7-day streak</div>
+              <div class="habit-status-row">
+                <div class="today-status today-pending">⏳ Quiz Pending</div>
+                <div class="week-dots">
+                  <div class="week-dot done"></div><div class="week-dot done"></div><div class="week-dot miss"></div>
+                  <div class="week-dot done"></div><div class="week-dot done"></div><div class="week-dot done"></div>
+                  <div class="week-dot pending"></div>
+                </div>
+              </div>
+            </div>
+            <div class="habit-card pending" onclick="window.location.href='habits.html'" style="cursor:pointer">
+              <div class="track-icon track-custom">🏃</div>
+              <div style="font-weight:700;margin-bottom:2px">Morning Run</div>
+              <div class="habit-streak">🔥 3-day streak</div>
+              <div class="habit-status-row">
+                <div class="today-status today-pending">⏳ Pending</div>
+                <div class="week-dots">
+                  <div class="week-dot done"></div><div class="week-dot done"></div><div class="week-dot done"></div>
+                  <div class="week-dot miss"></div><div class="week-dot pending"></div><div class="week-dot miss"></div>
+                  <div class="week-dot miss"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS -->
+          <div class="section-header"><h3>Quick Actions</h3></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="openModal('modal-gym')">🏋️ Log Gym</button>
+            <button class="btn btn-outline" onclick="window.location.href='habits.html?track=study'">📚 Start Quiz</button>
+            <button class="btn btn-outline" onclick="window.location.href='community.html'">⚖️ Jury Duty</button>
+            <button class="btn btn-outline" onclick="window.location.href='rewards.html'">🎁 Rewards</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: FEED -->
+        <div>
+          <div class="feed-panel">
+            <h3 style="margin-bottom:16px">🔴 <span style="width:6px;height:6px;background:#2ecc71;border-radius:50%;display:inline-block;box-shadow:0 0 6px #2ecc71"></span> Squad Live Feed</h3>
+            <div class="squad-member-row"><div class="sm-avatar" style="background:#9b59b6">AM</div><div class="sm-info"><div class="sm-name">Arjun M</div><div class="sm-checks"><span class="check-icon done">🏋️</span><span class="check-icon done">💻</span><span style="color:var(--text-muted);margin-left:4px;font-size:0.72rem">28d 🔥</span></div></div><span class="tier-badge tier-elite" style="font-size:0.65rem">💎</span></div>
+            <div class="squad-member-row"><div class="sm-avatar" style="background:#3498db">PK</div><div class="sm-info"><div class="sm-name">Priya K</div><div class="sm-checks"><span class="check-icon">🏋️</span><span class="check-icon done">💻</span><span style="color:var(--text-muted);margin-left:4px;font-size:0.72rem">21d 🔥</span></div></div><span class="tier-badge tier-elite" style="font-size:0.65rem">💎</span></div>
+            <div class="squad-member-row"><div class="sm-avatar" style="background:#00e5cc">RS</div><div class="sm-info"><div class="sm-name">Raja S (You)</div><div class="sm-checks"><span class="check-icon">🏋️</span><span class="check-icon done">💻</span><span style="color:var(--text-muted);margin-left:4px;font-size:0.72rem">14d 🔥</span></div></div><span class="tier-badge tier-grind" style="font-size:0.65rem">⚡</span></div>
+            <div class="squad-member-row"><div class="sm-avatar" style="background:#e91e8c">SV</div><div class="sm-info"><div class="sm-name">Sneha V</div><div class="sm-checks"><span class="check-icon done">🏋️</span><span class="check-icon">💻</span><span style="color:var(--text-muted);margin-left:4px;font-size:0.72rem">9d 🔥</span></div></div><span class="tier-badge tier-grind" style="font-size:0.65rem">⚡</span></div>
+            <div class="squad-member-row"><div class="sm-avatar" style="background:#2ecc71">DA</div><div class="sm-info"><div class="sm-name">Dev A</div><div class="sm-checks"><span class="check-icon">🏋️</span><span class="check-icon done">💻</span><span style="color:var(--text-muted);margin-left:4px;font-size:0.72rem">5d 🔥</span></div></div><span class="tier-badge tier-rookie" style="font-size:0.65rem">🌱</span></div>
+
+            <div class="divider"></div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">RECENT ACTIVITY</div>
+
+            <div class="feed-item"><div class="feed-avatar" style="background:#9b59b6">AM</div><div class="feed-content"><div class="feed-meta"><span class="feed-name">Arjun M</span><span class="feed-time">4m ago</span></div><div class="feed-text">Verified gym check-in ✅ Bench press day</div><div class="feed-verdict verdict-pass">✅ Verified</div></div></div>
+            <div class="feed-item"><div class="feed-avatar" style="background:#3498db">PK</div><div class="feed-content"><div class="feed-meta"><span class="feed-name">Priya K</span><span class="feed-time">11m ago</span></div><div class="feed-text">Solved "3Sum" on LeetCode 💻</div><div class="feed-verdict verdict-pass">✅ Verified</div></div></div>
+            <div class="feed-item"><div class="feed-avatar" style="background:#e91e8c">SV</div><div class="feed-content"><div class="feed-meta"><span class="feed-name">Sneha V</span><span class="feed-time">23m ago</span></div><div class="feed-text">Gym photo sent to Jury ⚖️</div><div class="feed-verdict verdict-jury">⚖️ In Jury</div></div></div>
+            <div class="feed-item"><div class="feed-avatar" style="background:#e67e22">NR</div><div class="feed-content"><div class="feed-meta"><span class="feed-name">Nikhil R</span><span class="feed-time">1h ago</span></div><div class="feed-text">Missed gym check-in today 😔</div><div class="feed-verdict verdict-fail">❌ Missed</div></div></div>
+
+            <div style="margin-top:16px"><a href="community.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">View Full Community →</a></div>
+          </div>
+          <div class="emergency-halt">
+            <h4 style="color:var(--red);font-size:0.88rem;margin-bottom:6px">🚨 Emergency Halt</h4>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px">Request a temporary habit pause. Requires 3 squad votes.</p>
+            <button class="btn btn-danger btn-sm" onclick="requestHalt()">Request Halt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GYM MODAL -->
+  <div class="modal-overlay" id="modal-gym">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🏋️ Gym Verification</h3>
+        <button class="modal-close" onclick="closeModal('modal-gym')">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px">Gemini Vision analyzes your photo + gesture to verify your gym session.</p>
+      <div class="camera-box" id="camera-preview" onclick="capturePhoto()">
+        <div class="camera-corners"></div>
+        <div id="camera-content" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <div style="font-size:3rem">📷</div>
+          <div style="color:var(--text-secondary);font-size:0.88rem">Tap to capture gym photo</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Show gym equipment + raise your fist ✊</div>
+        </div>
+      </div>
+      <div id="gym-actions" style="margin-top:16px;display:none">
+        <div id="confidence-section" style="display:none;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px"><span>AI Confidence Score</span><span id="conf-pct" style="font-weight:700;color:var(--accent)">0%</span></div>
+          <div class="confidence-bar"><div class="confidence-fill confidence-high" id="conf-bar" style="width:0%"></div></div>
+        </div>
+        <div id="gym-verdict" style="display:none;margin-bottom:12px"></div>
+        <div id="gym-btn-row" style="display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="analyzeGym()" id="analyze-btn">🤖 Analyze with AI</button>
+          <button class="btn btn-outline" onclick="retakePhoto()">Retake</button>
+        </div>
+      </div>
+      <div id="gym-loader" style="display:none;flex-direction:column;align-items:center;gap:16px;padding:32px">
+        <div class="ai-spinner"></div>
+        <div style="font-size:0.88rem;color:var(--text-secondary)">Gemini Vision analyzing...</div>
+        <div style="font-size:0.78rem;color:var(--text-muted)">Detecting equipment, pose, gesture authentication</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LC MODAL -->
+  <div class="modal-overlay" id="modal-lc">
+    <div class="modal" style="max-width:380px;text-align:center">
+      <div id="lc-loader" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0">
+        <div style="font-size:2.5rem">⚡</div>
+        <div style="font-weight:700">Syncing LeetCode...</div>
+        <div style="font-size:0.85rem;color:var(--text-secondary)">Polling GraphQL API for today's accepted submissions</div>
+        <div class="ai-spinner"></div>
+      </div>
+      <div id="lc-result" style="display:none;padding:24px 0 8px"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Animate XP bar
+    setTimeout(() => { document.getElementById('xp-bar').style.width = '49%'; }, 400);
+
+    let photoCaptured = false;
+    function capturePhoto() {
+      if (photoCaptured) return;
+      photoCaptured = true;
+      document.getElementById('camera-preview').style.cssText += 'border-style:solid;border-color:var(--accent)';
+      document.getElementById('camera-content').innerHTML = '<div style="font-size:5rem;filter:drop-shadow(0 0 20px rgba(0,229,204,0.4))">🏋️</div><div style="color:var(--accent);font-size:0.85rem;font-weight:600">Photo captured ✓</div><div style="font-size:0.75rem;color:var(--text-muted)">Gym environment detected</div>';
+      document.getElementById('gym-actions').style.display = 'block';
+    }
+    function retakePhoto() {
+      photoCaptured = false;
+      document.getElementById('camera-preview').style.cssText = '';
+      document.getElementById('camera-content').innerHTML = '<div style="font-size:3rem">📷</div><div style="color:var(--text-secondary);font-size:0.88rem">Tap to capture gym photo</div>';
+      document.getElementById('gym-actions').style.display = 'none';
+      document.getElementById('confidence-section').style.display = 'none';
+      document.getElementById('gym-verdict').style.display = 'none';
+    }
+    function analyzeGym() {
+      document.getElementById('analyze-btn').disabled = true;
+      document.getElementById('gym-loader').style.display = 'flex';
+      document.getElementById('gym-btn-row').style.display = 'none';
+      const confidence = Math.floor(Math.random() * 35 + 60);
+      setTimeout(() => {
+        document.getElementById('gym-loader').style.display = 'none';
+        document.getElementById('confidence-section').style.display = 'block';
+        document.getElementById('gym-verdict').style.display = 'block';
+        document.getElementById('gym-btn-row').style.display = 'flex';
+        document.getElementById('analyze-btn').style.display = 'none';
+        setTimeout(() => {
+          document.getElementById('conf-bar').style.width = confidence + '%';
+          if (confidence >= 85) document.getElementById('conf-bar').className = 'confidence-fill confidence-high';
+          else document.getElementById('conf-bar').className = 'confidence-fill confidence-mid';
+          document.getElementById('conf-pct').textContent = confidence + '%';
+        }, 100);
+        let verdict = confidence >= 85 ? 'pass' : confidence >= 50 ? 'jury' : 'fail';
+        if (verdict === 'pass') {
+          document.getElementById('gym-verdict').innerHTML = '<div class="feed-verdict verdict-pass" style="display:flex;flex-direction:column;gap:4px"><strong>✅ Verified!</strong><span style="font-size:0.78rem">Detected: gym equipment (barbell, rack) + pose gesture. Streak updated!</span></div>';
+          setTimeout(() => {
+            window.LIFE.awardPoints(150, 'Gym verified');
+            window.LIFE.launchConfetti();
+            document.getElementById('gym-card').className = 'habit-card verified';
+            document.getElementById('gym-status').className = 'today-status today-done';
+            document.getElementById('gym-status').textContent = '✅ Verified';
+            closeModal('modal-gym');
+          }, 2000);
+        } else if (verdict === 'jury') {
+          document.getElementById('gym-verdict').innerHTML = '<div class="feed-verdict verdict-jury" style="display:flex;flex-direction:column;gap:4px"><strong>⚖️ Sent to Jury</strong><span style="font-size:0.78rem">Borderline confidence — 3 peers will review anonymously.</span></div>';
+          window.LIFE.showToast('Sent to Jury! 3 squad members will vote.', 'warning', '⚖️');
+        } else {
+          document.getElementById('gym-verdict').innerHTML = '<div class="feed-verdict verdict-fail" style="display:flex;flex-direction:column;gap:4px"><strong>❌ Not Verified</strong><span style="font-size:0.78rem">No gym environment detected. Try again with clearer shot.</span></div>';
+        }
+      }, 2800);
+    }
+    function syncLeetcode() {
+      openModal('modal-lc');
+      setTimeout(() => {
+        document.getElementById('lc-loader').style.display = 'none';
+        document.getElementById('lc-result').style.display = 'block';
+        document.getElementById('lc-result').innerHTML = '<div style="font-size:2.5rem;margin-bottom:12px">✅</div><div style="font-weight:700;margin-bottom:6px">Submission Detected!</div><div style="font-size:0.88rem;color:var(--accent);margin-bottom:4px">Longest Palindromic Substring (Medium)</div><div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px">Runtime: 72ms · Beats 94%</div><button class="btn btn-primary" onclick="closeModal(\'modal-lc\');window.LIFE.awardPoints(100,\'LeetCode synced\');window.LIFE.launchConfetti()">Claim +100 pts →</button>';
+      }, 2200);
+    }
+    function requestHalt() { window.LIFE.showToast('Emergency Halt request sent! 3 squad members need to approve.', 'warning', '🚨'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open')); });
+  </script>
+</body>
+</html>

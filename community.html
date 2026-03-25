@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community — LIFE</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .community-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+    @media(max-width:1000px){.community-grid{grid-template-columns:1fr}}
+    .lb-row{display:grid;grid-template-columns:44px 1fr 90px 80px;gap:8px;padding:12px 16px;border-radius:var(--radius-sm);align-items:center;transition:var(--transition)}
+    .lb-row:hover{background:var(--bg-card-hover)}
+    .lb-row.me{background:linear-gradient(135deg,rgba(0,229,204,0.07),rgba(155,89,182,0.04));border:1px solid var(--border-glow)}
+    .lb-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:white;flex-shrink:0}
+    .jury-card{background:var(--bg-card);border:1px solid rgba(245,200,66,0.25);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+    .jury-photo-box{background:var(--bg-surface);border-radius:var(--radius-sm);height:130px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:14px;border:1px solid var(--border)}
+    .sw-member{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+    .sq-invite{background:linear-gradient(135deg,rgba(0,229,204,0.06),rgba(155,89,182,0.04));border:1px solid var(--border-glow);border-radius:var(--radius);padding:18px;text-align:center;margin-top:16px}
+    .sq-code{font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:var(--accent);letter-spacing:0.15em;margin:8px 0}
+    .vent-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px}
+    .vent-upvote{display:flex;align-items:center;gap:4px;font-size:0.78rem;color:var(--text-muted);cursor:pointer;transition:var(--transition);display:inline-flex}
+    .vent-upvote:hover,.vent-upvote.active{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div id="toast-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><div class="logo-icon">⚡</div>LIFE</a>
+    <ul class="navbar-nav">
+      <li><a href="dashboard.html">🏠 Dashboard</a></li>
+      <li><a href="habits.html">✅ Habits</a></li>
+      <li><a href="community.html" class="active">👥 Community</a></li>
+      <li><a href="rewards.html">🎁 Rewards</a></li>
+    </ul>
+    <div class="navbar-user">
+      <div class="user-points">💰 3,420</div>
+      <span class="tier-badge tier-grind">⚡ Grind</span>
+      <div class="user-avatar" style="background:linear-gradient(135deg,#00e5cc,#9b59b6)">RS</div>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <h2 style="margin-bottom:6px">Community</h2>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:24px">Where accountability becomes social. Jury duty earns streak tickets.</p>
+
+      <div class="community-grid">
+        <div>
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchTab('leaderboard',this)">🏆 Leaderboard</button>
+            <button class="tab-btn" onclick="switchTab('jury',this)">⚖️ Jury Duty <span id="jury-badge" style="background:var(--red);color:white;border-radius:10px;padding:1px 7px;font-size:0.7rem;margin-left:4px">2</span></button>
+            <button class="tab-btn" onclick="switchTab('vent',this)">💬 Vent Wall</button>
+          </div>
+
+          <!-- LEADERBOARD -->
+          <div id="tab-leaderboard">
+            <div class="card" style="padding:0;overflow:hidden">
+              <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><h3>Global Leaderboard</h3><div class="stat-chip">🔴 Live</div></div>
+              <div style="padding:4px 0">
+                <div class="lb-row"><div style="font-family:var(--font-head);font-weight:800;color:var(--gold);font-size:1.2rem;text-align:center">🥇</div><div style="display:flex;align-items:center;gap:10px"><div class="lb-avatar" style="background:#9b59b6">AM</div><div><div style="font-weight:600;font-size:0.88rem">Arjun M</div><span class="tier-badge tier-elite" style="font-size:0.65rem">💎 Elite</span></div></div><div style="text-align:right;font-weight:700;color:var(--gold)">4,820</div><div style="text-align:right;font-weight:700;color:#ff8c5c">🔥28</div></div>
+                <div class="lb-row"><div style="font-family:var(--font-head);font-weight:800;color:#c0c0c0;font-size:1.2rem;text-align:center">🥈</div><div style="display:flex;align-items:center;gap:10px"><div class="lb-avatar" style="background:#3498db">PK</div><div><div style="font-weight:600;font-size:0.88rem">Priya K</div><span class="tier-badge tier-elite" style="font-size:0.65rem">💎 Elite</span></div></div><div style="text-align:right;font-weight:700;color:var(--gold)">3,950</div><div style="text-align:right;font-weight:700;color:#ff8c5c">🔥21</div></div>
+                <div class="lb-row me"><div style="font-family:var(--font-head);font-weight:800;color:#cd7f32;font-size:1.2rem;text-align:center">🥉</div><div style="display:flex;align-items:center;gap:10px"><div class="lb-avatar" style="background:#00e5cc">RS</div><div><div style="font-weight:600;font-size:0.88rem">Raja S (You)</div><span class="tier-badge tier-grind" style="font-size:0.65rem">⚡ Grind</span></div></div><div style="text-align:right;font-weight:700;color:var(--gold)">3,420</div><div style="text-align:right;font-weight:700;color:#ff8c5c">🔥14</div></div>
+                <div class="lb-row"><div style="font-family:var(--font-head);font-weight:800;color:var(--text-muted);text-align:center">4</div><div style="display:flex;align-items:center;gap:10px"><div class="lb-avatar" style="background:#e91e8c">SV</div><div><div style="font-weight:600;font-size:0.88rem">Sneha V</div><span class="tier-badge tier-grind" style="font-size:0.65rem">⚡ Grind</span></div></div><div style="text-align:right;font-weight:700;color:var(--gold)">2,790</div><div style="text-align:right;font-weight:700;color:#ff8c5c">🔥9</div></div>
+                <div class="lb-row"><div style="font-family:var(--font-head);font-weight:800;color:var(--text-muted);text-align:center">5</div><div style="display:flex;align-items:center;gap:10px"><div class="lb-avatar" style="background:#2ecc71">DA</div><div><div style="font-weight:600;font-size:0.88rem">Dev A</div><span class="tier-badge tier-rookie" style="font-size:0.65rem">🌱 Rookie</span></div></div><div style="text-align:right;font-weight:700;color:var(--gold)">1,840</div><div style="text-align:right;font-weight:700;color:#ff8c5c">🔥5</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- JURY -->
+          <div id="tab-jury" style="display:none">
+            <div style="background:rgba(245,200,66,0.06);border:1px solid rgba(245,200,66,0.2);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:16px;font-size:0.82rem;color:var(--gold)">⚖️ <strong>Jury Duty:</strong> Vote on borderline AI check-ins. Each vote earns <strong>🎟️ +1 Streak Ticket</strong>.</div>
+            <div class="jury-card">
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px">🔒 Anonymous User #47 · 🏋️ Gym · 2 min ago</div>
+              <div class="jury-photo-box">🏋️</div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.78rem;color:var(--text-muted)"><span>AI Confidence: <strong style="color:var(--gold)">67%</strong> — borderline</span><span>3/5 voted</span></div>
+              <div class="jury-vote-bar" style="margin-bottom:6px"><div class="jury-pass-fill" id="j1p" style="width:60%"></div><div class="jury-fail-fill" id="j1f" style="width:40%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:10px"><span style="color:#2ecc71" id="j1pc">✅ Pass: 2</span><span style="color:var(--red)" id="j1fc">❌ Fail: 1</span></div>
+              <div id="j1btns" style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="voteJ('1','pass')">✅ Vote Pass</button><button class="btn btn-danger btn-sm" style="flex:1;justify-content:center" onclick="voteJ('1','fail')">❌ Vote Fail</button></div>
+              <div id="j1tick" style="display:none;margin-top:8px;background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2);border-radius:8px;padding:10px;font-size:0.8rem;color:var(--gold)">🎟️ +1 Streak Ticket earned!</div>
+            </div>
+            <div class="jury-card">
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px">🔒 Anonymous User #22 · 📚 Study · 8 min ago</div>
+              <div class="jury-photo-box">📖</div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.78rem;color:var(--text-muted)"><span>AI Confidence: <strong style="color:var(--gold)">59%</strong> — borderline</span><span>4/5 voted</span></div>
+              <div class="jury-vote-bar" style="margin-bottom:6px"><div class="jury-pass-fill" id="j2p" style="width:55%"></div><div class="jury-fail-fill" id="j2f" style="width:45%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:10px"><span style="color:#2ecc71" id="j2pc">✅ Pass: 3</span><span style="color:var(--red)" id="j2fc">❌ Fail: 2</span></div>
+              <div id="j2btns" style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="voteJ('2','pass')">✅ Vote Pass</button><button class="btn btn-danger btn-sm" style="flex:1;justify-content:center" onclick="voteJ('2','fail')">❌ Vote Fail</button></div>
+              <div id="j2tick" style="display:none;margin-top:8px;background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2);border-radius:8px;padding:10px;font-size:0.8rem;color:var(--gold)">🎟️ +1 Streak Ticket earned!</div>
+            </div>
+          </div>
+
+          <!-- VENT WALL -->
+          <div id="tab-vent" style="display:none">
+            <div class="card" style="margin-bottom:16px">
+              <label>Post anonymously to the squad</label>
+              <textarea id="vent-input" rows="3" placeholder="Today's gym session almost killed me but I showed up 💪" style="margin-top:8px;resize:none"></textarea>
+              <button class="btn btn-outline btn-sm" onclick="postVent()" style="margin-top:10px">Post Anonymously</button>
+            </div>
+            <div id="vent-feed">
+              <div class="vent-item"><div style="font-size:0.88rem;line-height:1.6;margin-bottom:8px">Missed gym today because of project submission 😭 Using my last streak ticket.</div><div style="display:flex;gap:12px;align-items:center"><div class="vent-upvote" onclick="upvote(this)">🔥 <span>14</span></div><span style="font-size:0.75rem;color:var(--text-muted)">5m ago</span></div></div>
+              <div class="vent-item"><div style="font-size:0.88rem;line-height:1.6;margin-bottom:8px">LeetCode hard problems are breaking me. Solved Two Sum variant at 2am. Barely counts lol</div><div style="display:flex;gap:12px;align-items:center"><div class="vent-upvote" onclick="upvote(this)">🔥 <span>31</span></div><span style="font-size:0.75rem;color:var(--text-muted)">22m ago</span></div></div>
+              <div class="vent-item"><div style="font-size:0.88rem;line-height:1.6;margin-bottom:8px">The Jury system is BRUTAL and I love it. Got voted pass 4/5 — thought I'd fail for sure 😂</div><div style="display:flex;gap:12px;align-items:center"><div class="vent-upvote" onclick="upvote(this)">🔥 <span>27</span></div><span style="font-size:0.75rem;color:var(--text-muted)">1h ago</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="margin-bottom:16px">👥 Squad — SNUC26</h3>
+            <div class="sw-member"><div class="lb-avatar" style="background:#9b59b6">AM</div><div style="flex:1"><div style="font-weight:600;font-size:0.88rem">Arjun M</div><div style="font-size:0.75rem;color:var(--text-muted)">🔥 28d · 🏋️✓ 💻✓</div></div><span class="tier-badge tier-elite" style="font-size:0.65rem">💎</span></div>
+            <div class="sw-member"><div class="lb-avatar" style="background:#3498db">PK</div><div style="flex:1"><div style="font-weight:600;font-size:0.88rem">Priya K</div><div style="font-size:0.75rem;color:var(--text-muted)">🔥 21d · 🏋️✗ 💻✓</div></div><span class="tier-badge tier-elite" style="font-size:0.65rem">💎</span></div>
+            <div class="sw-member"><div class="lb-avatar" style="background:#00e5cc">RS</div><div style="flex:1"><div style="font-weight:600;font-size:0.88rem">Raja S (You)</div><div style="font-size:0.75rem;color:var(--text-muted)">🔥 14d · 🏋️⏳ 💻✓</div></div><span class="tier-badge tier-grind" style="font-size:0.65rem">⚡</span></div>
+            <div class="sw-member"><div class="lb-avatar" style="background:#e91e8c">SV</div><div style="flex:1"><div style="font-weight:600;font-size:0.88rem">Sneha V</div><div style="font-size:0.75rem;color:var(--text-muted)">🔥 9d · 🏋️✓ 💻✗</div></div><span class="tier-badge tier-grind" style="font-size:0.65rem">⚡</span></div>
+            <div class="sw-member"><div class="lb-avatar" style="background:#2ecc71">DA</div><div style="flex:1"><div style="font-weight:600;font-size:0.88rem">Dev A</div><div style="font-size:0.75rem;color:var(--text-muted)">🔥 5d · 🏋️✗ 💻✓</div></div><span class="tier-badge tier-rookie" style="font-size:0.65rem">🌱</span></div>
+          </div>
+          <div class="sq-invite">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px">Your Squad Code</div>
+            <div class="sq-code">SNUC26</div>
+            <button class="btn btn-outline btn-sm" onclick="window.LIFE.showToast('Code SNUC26 copied! 📋','success','📋')">📋 Copy & Share</button>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3 style="margin-bottom:12px">📊 Squad Today</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-secondary)">🏋️ Gym Check-ins</span><strong>2/5</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-secondary)">💻 LeetCode Solves</span><strong>3/5</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-secondary)">⚖️ Jury Votes Cast</span><strong>7</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-secondary)">🔥 Avg Streak</span><strong>15.4 days</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function switchTab(id,btn){
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      ['leaderboard','jury','vent'].forEach(t=>{const el=document.getElementById('tab-'+t);if(el)el.style.display=t===id?'block':'none';});
+    }
+    const voted=new Set();
+    function voteJ(id,vote){
+      if(voted.has(id)) return; voted.add(id);
+      const pc=document.getElementById('j'+id+'pc'), fc=document.getElementById('j'+id+'fc');
+      let p=parseInt(pc.textContent.split(': ')[1]), f=parseInt(fc.textContent.split(': ')[1]);
+      if(vote==='pass') p++; else f++;
+      pc.textContent='✅ Pass: '+p; fc.textContent='❌ Fail: '+f;
+      const t=p+f;
+      document.getElementById('j'+id+'p').style.width=Math.round(p/t*100)+'%';
+      document.getElementById('j'+id+'f').style.width=Math.round(f/t*100)+'%';
+      document.getElementById('j'+id+'btns').innerHTML=`<div class="feed-verdict verdict-jury" style="display:inline-flex">⚖️ You voted ${vote==='pass'?'✅ Pass':'❌ Fail'}</div>`;
+      document.getElementById('j'+id+'tick').style.display='block';
+      window.LIFE.showToast('Vote cast! +1 Streak Ticket earned 🎟️','success','⚖️');
+      document.getElementById('jury-badge').textContent=Math.max(0,2-voted.size);
+    }
+    function upvote(el){
+      if(el.classList.contains('active')) return;
+      el.classList.add('active');
+      const s=el.querySelector('span'); s.textContent=parseInt(s.textContent)+1;
+    }
+    function postVent(){
+      const text=document.getElementById('vent-input').value.trim();
+      if(!text){window.LIFE.showToast('Write something first!','error');return;}
+      const item=document.createElement('div'); item.className='vent-item';
+      item.innerHTML=`<div style="font-size:0.88rem;line-height:1.6;margin-bottom:8px">${text}</div><div style="display:flex;gap:12px;align-items:center"><div class="vent-upvote" onclick="upvote(this)">🔥 <span>0</span></div><span style="font-size:0.75rem;color:var(--text-muted)">Just now</span></div>`;
+      document.getElementById('vent-feed').prepend(item);
+      document.getElementById('vent-input').value='';
+      window.LIFE.showToast('Posted anonymously 💬','success');
+    }
+  </script>
+</body>
+</html>
